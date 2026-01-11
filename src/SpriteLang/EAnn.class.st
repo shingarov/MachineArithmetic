@@ -37,7 +37,7 @@ EAnn >> ann: anObject [
 	ann := anObject
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #polymorphism }
 EAnn >> elabS: Γ [
 	| as t as_☐_t  e′ |
 	as_☐_t := ann rtype bkAlls.
