@@ -103,11 +103,9 @@ KnownReft >> isKnown [
 
 { #category : #printing }
 KnownReft >> isMonoPredicate [
-	symbol = KnownReft monoPredicateArgName ifFalse: [ ^false ].
-	
-	self assert: (expr isKindOf: RefVarApp).                      "This is because the only way to construct"
-	self assert: expr args last = KnownReft monoPredicateArgName. "such thing is via RefinementParser>>monoPredicate1"
-	
+	(symbol beginsWith: KnownReft monoPredicateArgName) ifFalse: [ ^false ].
+	(expr isKindOf: RefVarApp) ifFalse: [ ^false ].
+	self assert: (expr args last beginsWith: KnownReft monoPredicateArgName).
 	^true
 ]
 
