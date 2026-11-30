@@ -59,6 +59,14 @@ EFun >> check: Γ rtype: f [
 	^s cAll: x cstr: c
 ]
 
+{ #category : #printing }
+EFun >> collectBindersGo: bs [
+"
+go bs (Lam bind expr) = go (bind:bs) expr
+"
+	^expr collectBindersGo: {bind}, bs
+]
+
 { #category : #polymorphism }
 EFun >> elabC: Γ rtype: st [
 	| b e s t e′ |
@@ -86,6 +94,22 @@ EFun >> goSubsTyExpr: su [
 { #category : #GT }
 EFun >> gtChildren [
 	^ { expr }
+]
+
+{ #category : #printing }
+EFun >> printOn: aStream [
+"
+Cf. GHC compiler/GHC/Core/Ppr.hs:
+ppr_expr add_par expr@(Lam _ _)
+"
+	| binders_body binders body |
+	binders_body := self collectBinders. binders := binders_body key. body := binders_body value.
+	aStream nextPutAll: 'λ'.
+	binders
+		do: [ :eachBind | aStream nextPutAll: eachBind id ]
+		separatedBy: [ aStream nextPut: $, ].
+	aStream nextPutAll: '. '.
+	body printOn: aStream
 ]
 
 { #category : #'as yet unclassified' }
