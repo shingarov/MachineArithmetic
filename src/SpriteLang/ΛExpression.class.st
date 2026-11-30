@@ -69,6 +69,26 @@ check :: Env -> SrcExpr -> RType -> CG SrcCstr
 	^kt cAllF: kf cstr: c
 ]
 
+{ #category : #printing }
+ΛExpression >> collectBinders [
+"
+-- | We often want to strip off leading lambdas before getting down to
+-- business. Variants are 'collectTyBinders', 'collectValBinders',
+-- and 'collectTyAndValBinders'
+collectBinders         :: Expr b   -> ([b],     Expr b)
+Cf. GHC compiler/GHC/Core.hs
+"
+	^self collectBindersGo: {}
+]
+
+{ #category : #printing }
+ΛExpression >> collectBindersGo: bs [
+"
+go bs e          = (reverse bs, e)
+"
+	^bs reversed -> self
+]
+
 { #category : #polymorphism }
 ΛExpression >> elabC: Γ rtype: t [
 	| e1_t1 e_ t_ |
