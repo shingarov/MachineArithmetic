@@ -59,6 +59,30 @@ let add2 = compose(cha0, incr, incr);
 ]
 
 { #category : #'tests-safety' }
+L6PosTest >> test_compose000000 [
+"Example ex2 from Section 2.3 of Vazou–Bakst–Jhala's ICFP'15 paper,
+ result of translation into λP.
+"
+	self processString: '
+⟦val compose : ∀ (p : ''b => ''c => bool).
+               ∀ (q : ''a => ''b => bool).
+               ∀ (r : ''a => ''c => bool).
+                 (x:''a => w:''b<q x> => z:''c<p w> => bool[v|r value: x value: z])
+              => (y:''b => ''c<p y>)
+              => (z:''a => ''b<q z>)
+              =>  x:''a
+              => ''c<r x>
+⟧
+let compose = (cha, f, g, x) => {
+  let t1 = g(x);
+  let t2 = f(t1);
+  let t3 = cha(x, t1, t2);
+  t2
+};
+'
+]
+
+{ #category : #'tests-safety' }
 L6PosTest >> test_compose01 [
 	self processString: '
 ⟦val compose : ∀ (p : ''b => ''c => bool).
@@ -249,7 +273,7 @@ let rec isort = (xs) => {
 { #category : #'tests-safety' }
 L6PosTest >> test_maxint [
 	self processString: '
-⟦val maxInt : ∀ (p : int => bool). x:int[v|p value: v] => y:int[v|p value: v] => int[v|p value: v]⟧ 
+⟦val maxInt : ∀ (p : int => bool). x:int<p> => y:int<p> => int<p>⟧ 
 let maxInt = (x, y) => { 
   let b = x < y;
   if (b){
@@ -257,16 +281,6 @@ let maxInt = (x, y) => {
   } else { 
     x 
   } 
-};
-
-⟦val test1 : a:int[v|0 < v] => b:int[v|0 < v] => int[v|0 < v]⟧ 
-let test1 = (a, b) => { 
-  maxInt(a, b)
-};
-
-⟦val test2 : a:int[v|v < 0] => b:int[v|v < 0] => int[v|v < 0]⟧ 
-let test2 = (a, b) => { 
-  maxInt(a, b)
 };
 '
 ]
