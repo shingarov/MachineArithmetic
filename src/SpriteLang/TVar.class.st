@@ -55,9 +55,8 @@ TVar >> hash [
 
 { #category : #printing }
 TVar >> printOn: aStream [
-	aStream nextPutAll: 'TVar "';
-		nextPutAll: symbol decodeUnsafe;
-		nextPutAll: '"'
+	aStream nextPut: $`.
+	aStream nextPutAll: symbol decodeUnsafe
 ]
 
 { #category : #accessing }
