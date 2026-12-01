@@ -65,6 +65,15 @@ ETApp >> rtype: anObject [
 	rtype := anObject
 ]
 
+{ #category : #printing }
+ETApp >> spriteOn: aStream indent: level [ 
+	aStream nextPutAll: 'ETApp('.
+	expr spriteOn: aStream indent: level.
+	aStream nextPutAll: ' @ '.
+	rtype spriteOn: aStream indent: level.
+	aStream nextPutAll: ')'.
+]
+
 { #category : #'as yet unclassified' }
 ETApp >> synth: Γ [
 "
