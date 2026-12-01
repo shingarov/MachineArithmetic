@@ -73,7 +73,7 @@ freshR _ _ _ r@(Known {}) = pure r
 	^self
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'refinement abstraction' }
 KnownReft >> hvarPred: f [
 "
 hvarPred :: F.Symbol -> Reft -> Reft
@@ -83,6 +83,8 @@ Cf. Check.hs
 	
 	[bgs] NB: Here predApp comes from Sprite/Common.hs,
             nevertheless by EApp we mean the FX Expr.
+
+	This serves the same purpose as pVartoRConc in LH-proper.
 	"
 	| go |
 	go := [ :r |
@@ -122,7 +124,7 @@ KnownReft >> printOn: aStream [
 	expr printOn: aStream
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'refinement abstraction' }
 KnownReft >> refactorAppR: anEvalEnv [
 "
 refactorAppR :: (F.Symbol -> Bool) -> Reft -> Reft
