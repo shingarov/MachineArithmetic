@@ -71,7 +71,15 @@ go bs (Lam bind expr) = go (bind:bs) expr
 { #category : #polymorphism }
 EFun >> elabC: Γ rtype: st [
 	| b e s t e′ |
-	(st isKindOf: TFun) ifFalse: [ self shouldBeImplemented. "what what?" ].
+	(st isKindOf: TFun) ifFalse: [
+		(st isKindOf: RRTy_OCons) ifFalse: [ self shouldBeImplemented. "what what?" ].
+	
+	"JUST FOR EXPERIMENT!!!"
+	b := bind. e := expr. s := st ty s. t := st ty t.
+	e′ := e elabC: (Γ extEnv: b id rtype: s) rtype: t.
+	^EFun bind: b expr: e′	
+		
+	].
 	b := bind. e := expr. s := st s. t := st t.
 	e′ := e elabC: (Γ extEnv: b id rtype: s) rtype: t.
 	^EFun bind: b expr: e′
