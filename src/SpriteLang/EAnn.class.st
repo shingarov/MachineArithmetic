@@ -80,7 +80,7 @@ EAnn >> spriteOn: stream indent: level [
 	stream nextPutAll: 'let ...'
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #verification }
 EAnn >> synth: Γ [
 "
      Γ ⊦ e <== t   t := fresh(s)

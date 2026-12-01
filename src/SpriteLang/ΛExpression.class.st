@@ -83,7 +83,7 @@ check :: Env -> SrcExpr -> RType -> CG SrcCstr
 	^e_
 ]
 
-{ #category : #verification }
+{ #category : #polymorphism }
 ΛExpression >> elabS: aΓContext [
 "
 elabS :: Env -> SrcExpr -> ElabM (ElbExpr, RType)
