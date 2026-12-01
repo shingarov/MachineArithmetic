@@ -40,6 +40,7 @@ EFun >> check: Γ rtype: f [
 "
 	| bx x e  y s t  s1 t1  Γ1  c |
 	bx := bind. x := bx id. e := expr.
+	(f isKindOf: RRTy_OCons) ifTrue: [ self shouldBeImplemented ].
 	(f isKindOf: TFun) ifFalse: [ ^super check: Γ rtype: f ].
 	y := f x. s := f s. t := f t.
 
