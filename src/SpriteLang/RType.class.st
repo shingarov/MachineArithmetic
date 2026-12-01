@@ -556,6 +556,11 @@ sortPred :: F.Symbol -> RType -> Maybe (F.Sort, H.Pred)
 ]
 
 { #category : #'as yet unclassified' }
+RType >> splitConstraints [
+	^{ #() . self }
+]
+
+{ #category : #'as yet unclassified' }
 RType >> splitTAll [
 	^{ #() . self }
 ]

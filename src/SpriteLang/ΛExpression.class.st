@@ -59,13 +59,17 @@ check :: Env -> SrcExpr -> RType -> CG SrcCstr
     ----------------------------------------------------------------[Chk-RAbs]
                G ⊢ e <== all ρ. s
 "
-	| r s kf_kt kf kt Γ′ s′ c |
+	| r s kf_kt kf kt Γ′ s′ css_s′′ css s′′ c |
 	r := aTRAll r.
 	s := aTRAll t.
 	kf_kt := r predBind. kf := kf_kt key. kt := kf_kt value.
 	Γ′ := Γ extEnv: kf rtype: kt.
 	s′ := s collect: [ :inside | inside hvarPred: kf ].
-	c := self check: Γ′ rtype: s′.
+	
+	self halt.
+	css_s′′ := s′ splitConstraints. css := css_s′′ first. s′′ := css_s′′ second.
+	
+	c := self check: Γ′ rtype: s′′.
 	^kt cAllF: kf cstr: c
 ]
 
