@@ -127,6 +127,9 @@ it dynamically.
 { #category : #polymorphism }
 ΛExpression >> elaborate: Γ [
 "
+Classical Hindley-Milner polymorphic typechecking.
+See SPJ-1987, chapters 8 and 9; and TAPL chapter V.
+
 elaborate   :: Env -> SrcExpr -> ElbExpr
 "
 	| su e′ e′′ su_e′ |
